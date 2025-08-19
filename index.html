@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🩺 أطباء تجمع تبوك الصحي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b2239;
+    --card: #102a44;
+    --accent: #00c2a8;
+    --text: #e6f1ff;
+    --muted: #9fb3c8;
+    --border: #173753;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: linear-gradient(160deg,#07192d 0%, var(--bg) 60%);
+    font-family: 'Tajawal', system-ui, -apple-system, Segoe UI, Roboto, 'Noto Naskh Arabic', sans-serif;
+    color: var(--text);
+  }
+  .container { max-width: 1200px; margin: 40px auto; padding: 0 16px; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .title {
+    font-size: clamp(20px, 2.2vw, 32px);
+    font-weight: 800; letter-spacing: 0.2px;
+    background: linear-gradient(90deg, #a9e9ff 0%, #fff 60%, #a9e9ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .card {
+    background: linear-gradient(180deg, var(--card) 0%, #0f2740 100%);
+    border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25); position: relative; overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,.35); }
+  .card .label { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+  .card .value { font-size: clamp(22px, 2.4vw, 34px); font-weight: 800; color: #fff; }
+  .pill { background:#0c8b79; padding:4px 10px; border-radius:999px; color:#fff; font-weight:700; font-size:12px; }
+
+  section { margin-top: 28px; }
+  h2 { font-size: clamp(18px,1.8vw,26px); margin: 8px 0 12px; }
+
+  .toolbar { display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap: wrap; }
+  .search { flex:1; min-width: 220px; }
+  input[type="search"] {
+    width:100%; background:#0e2f4b; color:#e9f6ff; border:1px solid var(--border);
+    padding:10px 12px; border-radius:12px; outline:none;
+  }
+
+  table {
+    width:100%; border-collapse: separate; border-spacing:0; overflow:hidden;
+    border:1px solid var(--border); border-radius:14px;
+    background: #0f2740;
+  }
+  thead th {
+    position: sticky; top:0; background:#113254; color:#d9edff; font-weight:700;
+    font-size:13px; padding:12px; border-bottom:1px solid var(--border); cursor:pointer;
+    transition: background .2s ease;
+  }
+  thead th:hover { background:#134368; }
+  tbody td {
+    padding:11px 12px; border-bottom:1px solid rgba(255,255,255,.06); font-size:13.5px;
+    transition: background .15s ease;
+  }
+  tbody tr:hover { background:#0f3153; }
+  .muted { color: var(--muted); }
+  .footer { margin:28px 0; color: var(--muted); font-size:12px; text-align:center; }
+
+  /* معيار العرض */
+  .criteria {
+    display:grid; gap:12px; grid-template-columns: 1fr; margin-top: 10px;
+  }
+  .criteria .item { display:flex; gap:10px; align-items:flex-start; }
+  .criteria .dot { width:10px; height:10px; border-radius:50%; background: var(--accent); margin-top:6px; flex:0 0 10px; }
+  .criteria small { color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="title">🩺 أطباء تجمع تبوك الصحي</div>
+        <!-- تم حذف سطر المصدر/الاحتساب حسب طلبك -->
+      </div>
+      <!-- تم حذف الشارة (badge) -->
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpis">
+      <div class="card"><div class="label">إجمالي عدد الأطباء 👨‍⚕️👩‍⚕️</div><div class="value" id="kpiTotal">—</div></div>
+      <div class="card"><div class="label">الأكثر عددًا (مرتبة)</div><div class="value"><span id="kpiTopRank" class="pill">—</span></div></div>
+      <!-- تم حذف بطاقة "أكبر تخصص" بالكامل -->
+    </div>
+
+    <!-- معيار العرض -->
+    <section>
+      <h2>المعيار المعتمد لقراءة البيانات</h2>
+      <div class="card">
+        <div class="criteria">
+          <div class="item"><span class="dot"></span><div>
+            <strong>الجهة:</strong> الاحتساب على <strong>جهة العمل الفعلية</strong> فقط؛ <small>المراكز تُضم إلى المستشفى التابع لها</small>.
+          </div></div>
+          <div class="item"><span class="dot"></span><div>
+            <strong>النطاق:</strong> يشمل <strong>الأطباء فقط</strong> حسب <em>فئة الموظف الخاصة</em>.
+          </div></div>
+          <div class="item"><span class="dot"></span><div>
+            <strong>ملاحظات:</strong> يمكن تعديل أي استثناءات لاحقًا (مثل حالات الإيفاد/الابتعاث) دون تغيير البيانات الأساسية.
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ranks -->
+    <section>
+      <h2>أولًا: توزيع الأطباء حسب المرتبة</h2>
+      <div class="toolbar"><small class="muted">اضغط على العناوين للفرز</small></div>
+      <table id="rankTable">
+        <thead><tr><th data-key="المرتبة">المرتبة</th><th data-key="count">عدد الأطباء</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Specialties x Rank -->
+    <section>
+      <h2>ثانيًا: التخصصات وعدد (مقيم/نائب/استشاري) في كل تخصص</h2>
+      <div class="toolbar">
+        <div class="search"><input id="search" type="search" placeholder="ابحث باسم التخصص... 🔎" /></div>
+        <small class="muted">اضغط على العناوين للفرز</small>
+      </div>
+      <table id="specTable">
+        <thead id="specHead"></thead>
+        <tbody id="specBody"></tbody>
+      </table>
+    </section>
+
+    <div class="footer">© عرض تفاعلي للأطباء – نسخة تنفيذية</div>
+  </div>
+
+<script>
+  /* ====== البيانات (مضمنة) ====== */
+  const totalDoctors = 2363;
+
+  // توزيع المراتب (عمود W/المرتبة)
+  const rankCounts = [
+    {"المرتبة":"طبيب مقيم","count":1283},
+    {"المرتبة":"طبيب نائب","count":725},
+    {"المرتبة":"طبيب استشاري","count":355}
+  ];
+
+  // جدول التخصص × المرتبة (يمكنك إكمال بقية التخصصات بنفس البنية)
+  const pivotRows = [
+    {"التخصص العام":"طب عام","طبيب مقيم":304,"طبيب نائب":0,"طبيب استشاري":0,"الإجمالي":304},
+    {"التخصص العام":"طب الاسرة","طبيب مقيم":187,"طبيب نائب":76,"طبيب استشاري":38,"الإجمالي":301},
+    {"التخصص العام":"طب اسنان","طبيب مقيم":231,"طبيب نائب":0,"طبيب استشاري":45,"الإجمالي":276},
+    {"التخصص العام":"باطنية","طبيب مقيم":71,"طبيب نائب":46,"طبيب استشاري":25,"الإجمالي":142},
+    {"التخصص العام":"جراحة عامة","طبيب مقيم":63,"طبيب نائب":52,"طبيب استشاري":24,"الإجمالي":139},
+    {"التخصص العام":"اطفال","طبيب مقيم":51,"طبيب نائب":57,"طبيب استشاري":27,"الإجمالي":135},
+    {"التخصص العام":"نساء وولادة","طبيب مقيم":53,"طبيب نائب":47,"طبيب استشاري":25,"الإجمالي":125},
+    {"التخصص العام":"طب طوارئ","طبيب مقيم":108,"طبيب نائب":17,"طبيب استشاري":0,"الإجمالي":125},
+    {"التخصص العام":"عناية مركزة","طبيب مقيم":54,"طبيب نائب":39,"طبيب استشاري":9,"الإجمالي":102},
+    {"التخصص العام":"تخدير","طبيب مقيم":0,"طبيب نائب":46,"طبيب استشاري":37,"الإجمالي":83},
+    {"التخصص العام":"أطفال حديثي الولادة","طبيب مقيم":29,"طبيب نائب":28,"طبيب استشاري":9,"الإجمالي":66},
+    {"التخصص العام":"اشعة","طبيب مقيم":18,"طبيب نائب":32,"طبيب استشاري":13,"الإجمالي":63},
+    {"التخصص العام":"جراحة عظام","طبيب مقيم":0,"طبيب نائب":32,"طبيب استشاري":25,"الإجمالي":57},
+    {"التخصص العام":"نفسية وعصبية","طبيب مقيم":0,"طبيب نائب":31,"طبيب استشاري":25,"الإجمالي":56},
+    {"التخصص العام":"طب عيون","طبيب مقيم":0,"طبيب نائب":21,"طبيب استشاري":18,"الإجمالي":39}
+  ];
+
+  const pivotCols = ["طبيب مقيم","طبيب نائب","طبيب استشاري"];
+
+  /* ====== منطق العرض ====== */
+  // KPIs
+  document.getElementById('kpiTotal').textContent = totalDoctors.toLocaleString('ar-EG');
+  const topRank = [...rankCounts].sort((a,b)=>b.count-a.count)[0];
+  document.getElementById('kpiTopRank').textContent = `${topRank["المرتبة"]} • ${topRank.count.toLocaleString('ar-EG')}`;
+
+  // جدول المراتب
+  const rankTBody = document.querySelector('#rankTable tbody');
+  function renderRankTable(data) {
+    rankTBody.innerHTML = data.map(r => `
+      <tr>
+        <td>${r["المرتبة"]}</td>
+        <td>${r.count.toLocaleString('ar-EG')}</td>
+      </tr>
+    `).join('');
+  }
+  renderRankTable(rankCounts);
+
+  // جدول التخصصات × المراتب
+  const specHead = document.getElementById('specHead');
+  const specBody = document.getElementById('specBody');
+  const columns = ["التخصص العام", ...pivotCols, "الإجمالي"];
+  specHead.innerHTML = `<tr>${columns.map(c=>`<th data-key="${c}">${c}</th>`).join('')}</tr>`;
+  function renderSpecRows(rows) {
+    specBody.innerHTML = rows.map(r => `
+      <tr>
+        ${columns.map(c => `<td>${(r[c] ?? 0).toLocaleString ? r[c].toLocaleString('ar-EG') : (r[c] ?? '')}</td>`).join('')}
+      </tr>
+    `).join('');
+  }
+  renderSpecRows(pivotRows);
+
+  // فرز
+  function sortTable(key, table='spec') {
+    if (table==='rank') {
+      const asc = (sortTable._rkKey===key ? !sortTable._rkAsc : true);
+      sortTable._rkKey = key; sortTable._rkAsc = asc;
+      const data = [...rankCounts].sort((a,b)=>{
+        const va = a[key]; const vb = b[key];
+        if (typeof va==='number' && typeof vb==='number') return asc? va-vb : vb-va;
+        return asc? String(va).localeCompare(String(vb),'ar') : String(vb).localeCompare(String(va),'ar');
+      });
+      renderRankTable(data);
+      return;
+    }
+    const asc = (sortTable._spKey===key ? !sortTable._spAsc : true);
+    sortTable._spKey = key; sortTable._spAsc = asc;
+    const rows = [...pivotRows].sort((a,b)=>{
+      const va = a[key] ?? 0; const vb = b[key] ?? 0;
+      if (typeof va==='number' && typeof vb==='number') return asc? va-vb : vb-va;
+      return asc? String(va).localeCompare(String(vb),'ar') : String(vb).localeCompare(String(va),'ar');
+    });
+    renderSpecRows(rows);
+  }
+  document.querySelectorAll('#rankTable thead th').forEach(th => th.addEventListener('click', () => sortTable(th.dataset.key, 'rank')));
+  document.querySelectorAll('#specTable thead th').forEach(th => th.addEventListener('click', () => sortTable(th.dataset.key, 'spec')));
+
+  // بحث (حساسية أقل للاختلافات)
+  const normalize = s => (s||'').toString().trim().toLowerCase();
+  const searchInput = document.getElementById('search');
+  searchInput.addEventListener('input', e => {
+    const q = normalize(e.target.value);
+    if (!q) return renderSpecRows(pivotRows);
+    const filtered = pivotRows.filter(r => normalize(r["التخصص العام"]).includes(q));
+    renderSpecRows(filtered);
+  });
+</script>
+</body>
+</html>
